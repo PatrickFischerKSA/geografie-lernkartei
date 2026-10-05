@@ -10,7 +10,7 @@ Das Projekt ist öffentlich auf GitHub verfügbar und wird über GitHub Pages ve
 - Freies Lernen mit Suche, Themen- und Lernzielfiltern.
 - Spielrunden mit bis zu zehn Karten, XP und Erfolgsserien; unsichere Karten kommen erneut.
 - Repetition nach 1, 3, 7, 14 und 30 Tagen; Bewertung per Selbsteinschätzung nach dem Aufdecken.
-- Lokaler Lernstand im Browser, unabhängig von der Geschichte-Kartei. Kein Login und kein Tracking. Der optionale Mikrofonmodus nutzt die Spracherkennung des Browsers; diese kann Audio an einen Sprachdienst übermitteln. Löschen der Browserdaten entfernt den Lernstand; kein Geräteabgleich.
+- Lokaler Lernstand im Browser, unabhängig von der Geschichte-Kartei. Kein Login und kein Tracking. Der optionale Mikrofonmodus nutzt die Spracherkennung des Browsers; diese kann Audio an einen Sprachdienst übermitteln. Für gelöschte Browserdaten und Gerätewechsel gibt es exportierbare Backup-Dateien; keine automatische Synchronisierung.
 - Tastaturbedienung und mobile Darstellung. Die Lernkarten funktionieren auch durch direktes Öffnen von `index.html` (Browserspeicherung bei file-URLs kann eingeschränkt sein). Sprachfunktionen hängen von Browser, Freigaben und gegebenenfalls Internet ab.
 
 ## Inhalt und Abdeckung
@@ -62,3 +62,18 @@ Die Erkennungssprache ist zwischen Deutsch und Deutsch (Schweiz) wählbar; das g
 «Begriffe abgleichen» vergleicht den Text lokal mit den redaktionell hinterlegten Begriffen und Synonymen in `concepts.js`. Der Vergleich normalisiert Grossschreibung, Umlaute und ß und nutzt nur ausdrücklich hinterlegte Wortformen. Er zeigt erkannte und nicht erkannte Begriffe, ohne Punkte oder Lernbewertungen zu verändern. Verneinungen und Einschränkungen lösen einen Prüfhinweis aus. Das ist keine semantische Richtig/Falsch-Prüfung: Vertauschte Rollen, falsche Zahlen oder vollständige Zusammenhänge werden nicht zuverlässig beurteilt, und nicht hinterlegte Umschreibungen können fehlen. Karten mit fehlender Quelle erhalten keinen Abgleich.
 
 Für Geografie sind 109 Kartensätze mit Fachbegriffen und Synonymen hinterlegt. Bei 49 Rechen- und Koordinatenkarten gibt es einen ausdrücklichen Hinweis zum manuellen Vergleich von Ergebnis, Einheiten und Rechenweg. Richtungen, Reihenfolgen und Zahlen werden nicht automatisch als richtig bewertet.
+
+
+## Lernstand langfristig sichern
+
+Bewertungen, XP, abgeschlossene Runden, Wiederholungstermine und das Niveau werden nach jeder Änderung automatisch als gemeinsamer Datensatz gespeichert. Zusätzlich werden bis zu 20 verschiedene Sicherungsstände in einem zweiten lokalen Browserspeicher (IndexedDB) aufbewahrt. Beim Start wird die neueste gültige Sicherung geladen; die bisherigen Lernstände werden ohne erneute Eingabe übernommen. Geschichte und Geografie haben getrennte Kennungen und lassen sich nicht versehentlich ineinander importieren.
+
+Unter **Auswahl & Lernstand → Lernstand sichern & wiederherstellen**:
+- **Backup herunterladen:** JSON-Datei ausserhalb des Browsers aufbewahren, etwa im eigenen Cloud-Ordner; am besten nach jeder längeren Lerneinheit.
+- **Backup-Datei laden:** auf einem anderen Gerät oder nach gelöschten Browserdaten importieren. Die Datei wird geprüft; vor dem Ersetzen erscheint eine Bestätigung.
+- **Sicherungsstand wiederherstellen:** einen der letzten 20 lokalen Stände auswählen, etwa nach einem versehentlichen Reset.
+- **Dauerhaften Speicher anfragen:** der Browser kann Schutz vor automatischem Aufräumen gewähren. Das schützt nicht vor manuellem Löschen, Geräteverlust oder einem privaten Browserfenster.
+
+Es gibt keine automatische Synchronisierung und keinen Server für Lernstände. Alle lokalen Kopien können beim Löschen sämtlicher Website-Daten verloren gehen; für diesen Fall ist die externe Backup-Datei erforderlich. Aktive Spielrunden, gesprochene Antworten und Tonaufnahmen werden nicht gesichert. Nach einem Reset bleibt der vorige Lernstand in den letzten Sicherungen wiederherstellbar, bis ältere Stände verdrängt werden.
+
+Die App zeigt Speicherfehler an und erlaubt auch dann einen Export des aktuellen Lernstands. Die Browserprüfung in `tests/backup-browser.cjs` testet die automatische Sicherung, IndexedDB-Wiederherstellung, Reset-Rücknahme, Dateiimport in einem frischen Profil, Dateiprüfung und gesperrte Browserspeicher.
