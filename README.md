@@ -10,8 +10,8 @@ Das Projekt ist öffentlich auf GitHub verfügbar und wird über GitHub Pages ve
 - Freies Lernen mit Suche, Themen- und Lernzielfiltern.
 - Spielrunden mit bis zu zehn Karten, XP und Erfolgsserien; unsichere Karten kommen erneut.
 - Repetition nach 1, 3, 7, 14 und 30 Tagen; Bewertung per Selbsteinschätzung nach dem Aufdecken.
-- Lokaler Lernstand im Browser, unabhängig von der Geschichte-Kartei. Kein Login, kein Tracking und keine Übermittlung von Antworten. Löschen der Browserdaten entfernt den Lernstand; kein Geräteabgleich.
-- Tastaturbedienung und mobile Darstellung. Alle Daten und Funktionen funktionieren auch durch direktes Öffnen von `index.html` (Browserspeicherung bei file-URLs kann eingeschränkt sein).
+- Lokaler Lernstand im Browser, unabhängig von der Geschichte-Kartei. Kein Login und kein Tracking. Der optionale Mikrofonmodus nutzt die Spracherkennung des Browsers; diese kann Audio an einen Sprachdienst übermitteln. Löschen der Browserdaten entfernt den Lernstand; kein Geräteabgleich.
+- Tastaturbedienung und mobile Darstellung. Die Lernkarten funktionieren auch durch direktes Öffnen von `index.html` (Browserspeicherung bei file-URLs kann eingeschränkt sein). Sprachfunktionen hängen von Browser, Freigaben und gegebenenfalls Internet ab.
 
 ## Inhalt und Abdeckung
 
@@ -40,3 +40,25 @@ npm run test:browser
 ## Veröffentlichung
 
 Quellcode und Inhalte liegen vollständig auf GitHub. `.github/workflows/pages.yml` prüft bei einem Push auf `main` die Inhalte und Lernlogik, baut den statischen Ordner `dist` und veröffentlicht ihn über **GitHub Pages**. Kein Sites-Dienst und keine externen Laufzeitbibliotheken.
+
+
+
+## Hörvariante
+
+Mit `?vorlesen=1` lässt sich die Hörvariante direkt verlinken. «Vorlesemodus starten» aktiviert nach einem bewussten Klick das automatische Vorlesen jeder neuen Frage. «Frage vorlesen» spielt die aktuelle Frage ab. Danach heisst die Schaltfläche «Noch einmal hören» und wiederholt dieselbe Frage beliebig oft von vorne, auch während einer laufenden Ausgabe. «Stoppen» beendet die laufende Ausgabe. Das Tempo ist einstellbar. Beim Aufdecken der Antwort, Wechsel zu einer Übersicht oder Verlassen des Tabs stoppt die Ausgabe. Nach Neuladen muss der Modus erneut gestartet werden. Antworten werden nie gesprochen und der Lernstand bleibt derselbe.
+
+Die Sprachausgabe nutzt die [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) mit einer verfügbaren deutschen Stimme (bevorzugt de-CH). Stimme, Audioausgabe und gegebenenfalls Netzwerkbedarf hängen von Browser und Betriebssystem ab. Ohne Unterstützung bleiben die Karten lesbar und bedienbar. `tests/speech-browser.cjs` prüft die Steuerung mit simulierten Stimmen; die tatsächliche Aussprache ist geräteabhängig.
+
+## Mündlich antworten
+
+«Mündlich antworten» startet die optionale Browser-Spracherkennung nach Mikrofonfreigabe. «Aufnahme beenden» beendet die Erkennung; der Text lässt sich anschliessend bearbeiten und nach dem Wenden selbst mit der Modellantwort vergleichen. Erneutes Starten ergänzt den vorhandenen Text. Kartenwechsel löschen den Text. Wenden, Vorlesen und Verlassen der Lernansicht oder des Tabs stoppen das Mikrofon. Späte Ergebnisse einer beendeten Sitzung werden verworfen.
+
+Die App speichert weder Tonaufnahmen noch Antworttexte. Die [Browser-Spracherkennung](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) kann Audio an einen externen Sprachdienst senden und Internet benötigen; dieser Hinweis steht vor der Startschaltfläche. Verfügbarkeit und Erkennungsqualität sind browserabhängig. Ohne Erkennung oder Mikrofonfreigabe ist Texteingabe möglich. Die Bewertung bleibt eine Selbsteinschätzung. `tests/oral-browser.cjs` prüft die Steuerung mit simulierter Erkennung; reale Mikrofonqualität und Transkription sind dadurch nicht geprüft.
+
+### Verbesserte Erkennung und Synonyme
+
+Die Erkennungssprache ist zwischen Deutsch und Deutsch (Schweiz) wählbar; das garantiert keine Dialekterkennung. Die App fordert bis zu drei Erkennungsalternativen an. Liefert der Browser Varianten, kann nach Aufnahmeende eine Alternative für den zuletzt angebotenen Abschnitt ausgewählt werden. Die Modellantwort beeinflusst die Transkription nicht. Vorläufige Wörter stehen getrennt vom bestätigten Text; bei einem Abbruch bleiben sie als unbestätigter Hinweis sichtbar. Weitersprechen ergänzt bestätigten Text. Ein Stopptimeout beendet eine hängen gebliebene Sitzung.
+
+«Begriffe abgleichen» vergleicht den Text lokal mit den redaktionell hinterlegten Begriffen und Synonymen in `concepts.js`. Der Vergleich normalisiert Grossschreibung, Umlaute und ß und nutzt nur ausdrücklich hinterlegte Wortformen. Er zeigt erkannte und nicht erkannte Begriffe, ohne Punkte oder Lernbewertungen zu verändern. Verneinungen und Einschränkungen lösen einen Prüfhinweis aus. Das ist keine semantische Richtig/Falsch-Prüfung: Vertauschte Rollen, falsche Zahlen oder vollständige Zusammenhänge werden nicht zuverlässig beurteilt, und nicht hinterlegte Umschreibungen können fehlen. Karten mit fehlender Quelle erhalten keinen Abgleich.
+
+Für Geografie sind 109 Kartensätze mit Fachbegriffen und Synonymen hinterlegt. Bei 49 Rechen- und Koordinatenkarten gibt es einen ausdrücklichen Hinweis zum manuellen Vergleich von Ergebnis, Einheiten und Rechenweg. Richtungen, Reihenfolgen und Zahlen werden nicht automatisch als richtig bewertet.
