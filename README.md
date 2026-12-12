@@ -1,5 +1,9 @@
 # Geografie zum Wenden
 
+**Neu: [Kartenkompass – Prüfungsvorbereitung Kartenkunde & Weltkoordinaten](https://patrickfischerksa.github.io/geografie-lernkartei/kartenkompass/)**
+
+28 kurze Missionen, 84 Aufgaben und eine Probeprüfung mit 20 Fragen auf Grundlage des Lernzielblatts vom 07.12.2026 und der Dossierfotos. [Inhalt, Lernmechanik und Prüfhinweise](kartenkompass/README.md).
+
 [**Lernumgebung öffnen**](https://patrickfischerksa.github.io/geografie-lernkartei/)
 
 Das Projekt ist öffentlich auf GitHub verfügbar und wird über GitHub Pages veröffentlicht. Lokal lässt sich `index.html` direkt öffnen.
